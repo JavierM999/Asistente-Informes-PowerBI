@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: RRHH
+  description: Este origen de conocimiento proporciona información que se encuentra en RRHH SharePoint.
+kind: KnowledgeSourceConfiguration
+source:
+  kind: SharePointSearchSource
+  site: https://temporing.sharepoint.com/sites/BiblioForm/Informes%20Power%20BI/RRHH

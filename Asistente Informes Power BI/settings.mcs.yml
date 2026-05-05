@@ -1,0 +1,25 @@
+displayName: Asistente Informes Power BI
+schemaName: cr0d7_AsistenteInformesPowerBI
+accessControlPolicy: GroupMembership
+authenticationMode: Integrated
+authenticationTrigger: Always
+configuration:
+  settings:
+    GenerativeActionsEnabled: true
+
+  isAgentConnectable: false
+  gPTSettings:
+    defaultSchemaName: cr0d7_AsistenteInformesPowerBI.gpt.default
+
+  aISettings:
+    useModelKnowledge: true
+    isFileAnalysisEnabled: false
+    isSemanticSearchEnabled: true
+    contentModeration: Low
+    optInUseLatestModels: false
+
+  recognizer:
+    kind: GenerativeAIRecognizer
+
+template: default-2.1.0
+language: 1034
