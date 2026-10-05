@@ -4,13 +4,20 @@ accessControlPolicy: GroupMembership
 authenticationMode: Integrated
 authenticationTrigger: Always
 configuration:
+  channels:
+    - channelId: MsTeams
+
+    - channelId: Microsoft365Copilot
+
   settings:
     GenerativeActionsEnabled: true
 
   isAgentConnectable: false
+  publishOnImport: true
   gPTSettings:
     defaultSchemaName: cr0d7_AsistenteInformesPowerBI.gpt.default
 
+  isLightweightBot: false
   aISettings:
     useModelKnowledge: true
     isFileAnalysisEnabled: false
@@ -21,5 +28,6 @@ configuration:
   recognizer:
     kind: GenerativeAIRecognizer
 
+publishedOn: 2026-10-05T17:49:22.0000000Z
 template: default-2.1.0
 language: 1034

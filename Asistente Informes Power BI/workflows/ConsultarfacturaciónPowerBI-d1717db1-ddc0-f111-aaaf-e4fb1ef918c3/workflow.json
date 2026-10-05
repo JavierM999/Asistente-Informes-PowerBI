@@ -1,0 +1,127 @@
+﻿{
+  "properties": {
+    "connectionReferences": {
+      "shared_powerbi": {
+        "api": {
+          "name": "shared_powerbi"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedpowerbi_c994b"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "Introduzca su entrada",
+                  "title": "Oficina",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "number": {
+                  "description": "Escriba un n\u00FAmero",
+                  "title": "Mes",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "number_1": {
+                  "description": "Escriba un n\u00FAmero",
+                  "title": "Anio",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "number",
+                "number_1"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "b8f61c18-7224-4f8a-9c5f-72fbce5df764"
+          }
+        }
+      },
+      "actions": {
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "facturacion": {
+                  "title": "Facturacion",
+                  "description": "Importe de facturaci\u00F3n obtenido del modelo Power BI.",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "facturacion": "@float(\r\n    outputs(\u0027Ejecutar_una_consulta_con_un_conjunto_de_datos\u0027)?[\u0027body/firstTableRows\u0027]?[0]?[\u0027[Facturacion]\u0027]\r\n)"
+            }
+          },
+          "runAfter": {
+            "Ejecutar_una_consulta_con_un_conjunto_de_datos": [
+              "SUCCEEDED"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "81c94f73-dd52-465c-ad3b-a4686da63cc3"
+          }
+        },
+        "Ejecutar_una_consulta_con_un_conjunto_de_datos": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "groupid": "myworkspace",
+              "datasetid": "912596c5-4756-4458-b744-ab54ff2b7ba4",
+              "specification/query": "EVALUATE\nROW(\n    \u0022Facturacion\u0022,\n    COALESCE(\n        CALCULATE(\n            [TotFraCN3],\n            Calendario[Date] \u003E= DATE(@{triggerBody()?[\u0027number_1\u0027]}, @{triggerBody()?[\u0027number\u0027]}, 1),\n            Calendario[Date] \u003C EDATE(DATE(@{triggerBody()?[\u0027number_1\u0027]}, @{triggerBody()?[\u0027number\u0027]}, 1), 1),\n            MCANCentros[Nombre] = \u0022@{triggerBody()?[\u0027text\u0027]}\u0022\n        ),\n        0\n    )\n)",
+              "specification/serializerSettings/includeNulls": false
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+              "operationId": "ExecuteDatasetQuery",
+              "connectionName": "shared_powerbi"
+            }
+          },
+          "runAfter": {}
+        }
+      },
+      "outputs": {},
+      "description": "When an agent calls the flow and send back a response.",
+      "metadata": {
+        "defaultToEmbeddedConnections": true
+      }
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

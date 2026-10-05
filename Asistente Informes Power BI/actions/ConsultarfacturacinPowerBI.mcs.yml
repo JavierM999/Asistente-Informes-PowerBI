@@ -1,0 +1,42 @@
+mcs.metadata:
+  componentName: Consultar facturación Power BI
+kind: TaskDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: text
+    description: "Nombre de la oficina cuya facturación se quiere consultar. Ejemplo: VIGO."
+
+  - kind: AutomaticTaskInput
+    propertyName: number
+    description: "Número del mes solicitado, de 1 a 12. Ejemplo: mayo = 5."
+
+  - kind: AutomaticTaskInput
+    propertyName: number_1
+    description: "Año de cuatro cifras solicitado. Ejemplo: 2026."
+
+modelDisplayName: Consultar facturación Power BI
+modelDescription: |-
+  Consulta la facturación real de una oficina para un mes y año concretos utilizando el modelo publicado en Power BI.
+
+  Utiliza esta herramienta cuando el usuario pregunte por la facturación de una oficina o delegación en un periodo mensual concreto.
+
+  Requiere:
+  - Oficina
+  - Mes
+  - Año
+
+  Devuelve el importe de facturación.
+
+  No utilices esta herramienta para preguntas generales sobre qué informes Power BI existen, para qué sirven o qué contienen; para esas consultas utiliza las fuentes de conocimiento del agente.
+outputs:
+  - propertyName: facturacion
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: d1717db1-ddc0-f111-aaaf-e4fb1ef918c3
+  connectionProperties:
+    $kind: ConnectionProperties
+    diagnostics:
+    mode: Invoker
+
+outputMode: All

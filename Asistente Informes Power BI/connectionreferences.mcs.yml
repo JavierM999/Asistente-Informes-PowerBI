@@ -1,0 +1,3 @@
+﻿connectionReferences:
+  - connectionReferenceLogicalName: new_sharedpowerbi_c994b
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_powerbi

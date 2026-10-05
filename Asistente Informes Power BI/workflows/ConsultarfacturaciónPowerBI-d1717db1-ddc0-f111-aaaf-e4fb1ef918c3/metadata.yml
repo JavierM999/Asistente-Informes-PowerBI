@@ -1,0 +1,32 @@
+﻿jsonFileName: workflows/ConsultarfacturaciónPowerBI-d1717db1-ddc0-f111-aaaf-e4fb1ef918c3/workflow.json
+workflowId: d1717db1-ddc0-f111-aaaf-e4fb1ef918c3
+name: Consultar facturación Power BI
+type: 1
+description: 
+subprocess: false
+category: 5
+mode: 0
+scope: 4
+onDemand: false
+triggerOnCreate: false
+triggerOnDelete: false
+asyncAutodelete: false
+syncWorkflowLogOnFailure: false
+stateCode: 1
+statusCode: 2
+runAs: 1
+isTransacted: true
+introducedVersion: 1.0
+isCustomizable:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: iscustomizableanddeletable
+businessProcessType: 0
+isCustomProcessingStepAllowedForOtherPublishers:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: canbedeleted
+modernFlowType: 1
+primaryEntity: none
+connectionReferences:
+- new_sharedpowerbi_c994b
